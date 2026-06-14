@@ -1,4 +1,4 @@
-const CACHE = "lisc-v5";
+const CACHE = "lisc-v7";
 const FILES = [
   "./",
   "index.html",

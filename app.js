@@ -131,6 +131,11 @@ function showDetails(id) {
     .join("");
   elements.detailsContent.innerHTML = `
     <img class="details-image" src="${plant.photo || DEFAULT_IMAGE}" alt="Zdjęcie rośliny ${escapeHtml(plant.name)}">
+    <div class="details-photo-actions">
+      <button class="change-photo-button" data-action="change-photo" type="button">Zmień zdjęcie</button>
+      <input class="change-photo-input" type="file" accept="image/*" capture="environment" hidden>
+      <span class="change-photo-status" role="status"></span>
+    </div>
     <div class="details-body">
       <h2>${escapeHtml(plant.name)}</h2>
       <span class="plant-species">${escapeHtml(plant.species || "Gatunek nieustalony")}</span>
@@ -140,10 +145,40 @@ function showDetails(id) {
       ${history ? `<ol class="history">${history}</ol>` : "<p>Jeszcze bez wpisów.</p>"}
       <div class="dialog-actions">
         <button class="secondary-button" data-action="close" type="button">Zamknij</button>
-        <button class="danger-button" data-action="delete" type="button">Usuń</button>
+        <button class="undo-button" data-action="undo" type="button" ${plant.waterings?.length ? "" : "disabled"}>Cofnij podlewanie</button>
       </div>
+      <button class="delete-link" data-action="delete" type="button">Usuń roślinę</button>
     </div>`;
   elements.detailsContent.querySelector('[data-action="close"]').addEventListener("click", () => elements.detailsDialog.close());
+  const changePhotoInput = elements.detailsContent.querySelector(".change-photo-input");
+  const changePhotoButton = elements.detailsContent.querySelector('[data-action="change-photo"]');
+  const changePhotoStatus = elements.detailsContent.querySelector(".change-photo-status");
+  changePhotoButton.addEventListener("click", () => changePhotoInput.click());
+  changePhotoInput.addEventListener("change", async event => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    if (file.size > 20 * 1024 * 1024) {
+      changePhotoStatus.textContent = "Zdjęcie jest za duże. Wybierz plik do 20 MB.";
+      return;
+    }
+    changePhotoButton.disabled = true;
+    changePhotoStatus.textContent = "Przygotowuję zdjęcie...";
+    try {
+      plant.photo = await resizePhoto(file);
+      savePlants();
+      render();
+      elements.detailsContent.querySelector(".details-image").src = plant.photo;
+      changePhotoStatus.textContent = "Zdjęcie zostało zmienione.";
+    } catch {
+      changePhotoStatus.textContent = "Nie udało się odczytać zdjęcia.";
+    } finally {
+      changePhotoButton.disabled = false;
+    }
+  });
+  elements.detailsContent.querySelector('[data-action="undo"]').addEventListener("click", () => {
+    undoWatering(plant.id);
+    elements.detailsDialog.close();
+  });
   elements.detailsContent.querySelector('[data-action="delete"]').addEventListener("click", () => {
     if (!confirm(`Usunąć roślinę „${plant.name}”?`)) return;
     plants = plants.filter(item => item.id !== id);
@@ -152,6 +187,14 @@ function showDetails(id) {
     render();
   });
   elements.detailsDialog.showModal();
+}
+
+function undoWatering(id) {
+  const plant = plants.find(item => item.id === id);
+  if (!plant?.waterings?.length) return;
+  plant.waterings = plant.waterings.slice(1);
+  savePlants();
+  render();
 }
 
 function escapeHtml(text) {
