@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Domowy dziennik pielęgnacji roślin">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <title>Liść</title>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <span class="eyebrow" id="todayLabel"></span>
+      <h1>Moje rośliny</h1>
+    </div>
+    <button class="icon-button" id="installButton" type="button" title="Zainstaluj aplikację" hidden>
+      <span aria-hidden="true">↓</span>
+      <span class="sr-only">Zainstaluj aplikację</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="summary" aria-label="Podsumowanie">
+      <div>
+        <span class="summary-number" id="dueCount">0</span>
+        <span class="summary-label">do podlania</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div>
+        <span class="summary-number" id="plantCount">0</span>
+        <span class="summary-label">roślin w domu</span>
+      </div>
+    </section>
+
+    <section class="section-heading">
+      <div>
+        <p class="eyebrow">DZISIAJ</p>
+        <h2>Plan pielęgnacji</h2>
+      </div>
+      <button class="filter-button" id="filterButton" type="button" aria-pressed="false">Wszystkie</button>
+    </section>
+
+    <section class="plant-list" id="plantList" aria-live="polite"></section>
+  </main>
+
+  <button class="fab" id="addPlantButton" type="button">
+    <span aria-hidden="true">+</span>
+    <span>Dodaj roślinę</span>
+  </button>
+
+  <dialog id="plantDialog">
+    <form id="plantForm">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">NOWA ROŚLINA</p>
+          <h2>Dodaj do domu</h2>
+        </div>
+        <button class="icon-button close-button" id="closeDialogButton" type="button" title="Zamknij">×</button>
+      </div>
+
+      <label class="photo-picker" for="photoInput">
+        <img id="photoPreview" alt="" hidden>
+        <span class="camera-mark" aria-hidden="true">⌾</span>
+        <strong>Zrób zdjęcie rośliny</strong>
+        <small>lub wybierz je z galerii</small>
+      </label>
+      <input id="photoInput" name="photo" type="file" accept="image/*" capture="environment" hidden>
+
+      <button class="identify-button" id="identifyButton" type="button" disabled>
+        <span aria-hidden="true">✦</span>
+        Rozpoznaj ze zdjęcia
+      </button>
+      <p class="recognition-status" id="recognitionStatus" role="status"></p>
+
+      <label>
+        Nazwa rośliny
+        <input id="plantName" name="name" type="text" placeholder="np. Monstera w salonie" required maxlength="60">
+      </label>
+
+      <div class="two-columns">
+        <label>
+          Gatunek
+          <input id="species" name="species" type="text" placeholder="np. Monstera deliciosa" maxlength="80">
+        </label>
+        <label>
+          Podlewaj co
+          <span class="input-suffix">
+            <input id="wateringInterval" name="wateringInterval" type="number" min="1" max="90" value="7" required>
+            <span>dni</span>
+          </span>
+        </label>
+      </div>
+
+      <label>
+        Jak o nią dbasz?
+        <textarea id="careNotes" name="careNotes" rows="4" placeholder="Jasne, rozproszone światło. Podlewaj, gdy ziemia przeschnie..." maxlength="500"></textarea>
+      </label>
+
+      <button class="primary-button" type="submit">Zapisz roślinę</button>
+    </form>
+  </dialog>
+
+  <dialog class="details-dialog" id="detailsDialog">
+    <article id="detailsContent"></article>
+  </dialog>
+
+  <template id="plantCardTemplate">
+    <article class="plant-card">
+      <button class="plant-main" type="button">
+        <img class="plant-photo" alt="">
+        <span class="plant-copy">
+          <span class="status-pill"></span>
+          <strong class="plant-name"></strong>
+          <span class="plant-species"></span>
+          <span class="watering-date"></span>
+        </span>
+      </button>
+      <button class="water-button" type="button">
+        <span class="drop" aria-hidden="true">●</span>
+        Podlane dzisiaj
+      </button>
+    </article>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

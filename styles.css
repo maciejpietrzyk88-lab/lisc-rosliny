@@ -1,0 +1,307 @@
+:root {
+  color-scheme: light;
+  --ink: #1d2822;
+  --muted: #68726c;
+  --paper: #f4f1ea;
+  --surface: #fffefa;
+  --green: #28634a;
+  --green-dark: #184733;
+  --mint: #dbe9df;
+  --coral: #d96f52;
+  --line: #d9ddd8;
+  --shadow: 0 12px 35px rgba(31, 46, 38, 0.1);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  padding: max(18px, env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom));
+}
+
+button, input, textarea { font: inherit; }
+button { cursor: pointer; }
+
+.topbar,
+main {
+  width: min(100%, 760px);
+  margin-inline: auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+h1, h2, p { margin: 0; }
+h1 { font-size: 30px; line-height: 1.1; font-weight: 760; }
+h2 { font-size: 20px; line-height: 1.2; }
+
+.eyebrow {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.icon-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 24px;
+  border-radius: 50%;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--green-dark);
+  color: white;
+  padding: 18px 22px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.summary > div:not(.summary-divider) {
+  display: grid;
+  gap: 2px;
+}
+
+.summary-number { font-size: 27px; font-weight: 780; }
+.summary-label { color: #d9e6df; font-size: 13px; }
+.summary-divider { width: 1px; height: 42px; background: rgba(255,255,255,.25); }
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin: 30px 0 14px;
+}
+
+.filter-button {
+  border: 0;
+  border-bottom: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 5px 0;
+  font-size: 13px;
+}
+
+.plant-list { display: grid; gap: 14px; }
+
+.plant-card {
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 4px 15px rgba(31, 46, 38, .05);
+}
+
+.plant-main {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+}
+
+.plant-photo {
+  width: 112px;
+  height: 142px;
+  object-fit: cover;
+  background: var(--mint);
+}
+
+.plant-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 14px 14px 14px 0;
+}
+
+.status-pill {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 7px;
+  border-radius: 4px;
+  background: var(--mint);
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.status-pill.due { background: #fae0d8; color: #943e28; }
+.plant-name { font-size: 19px; overflow-wrap: anywhere; }
+.plant-species { margin-top: 3px; color: var(--muted); font-size: 13px; font-style: italic; }
+.watering-date { margin-top: 16px; color: var(--muted); font-size: 12px; }
+
+.water-button {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: #edf4ef;
+  color: var(--green-dark);
+  padding: 12px;
+  font-weight: 730;
+}
+
+.water-button:active { background: var(--mint); }
+.drop { color: #3685a1; font-size: 9px; margin-right: 7px; }
+
+.fab {
+  position: fixed;
+  right: max(18px, calc((100vw - 760px) / 2));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 54px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--coral);
+  color: white;
+  padding: 0 20px;
+  font-weight: 760;
+  box-shadow: 0 10px 25px rgba(111, 44, 28, .28);
+}
+
+.fab span:first-child { font-size: 26px; font-weight: 400; }
+
+dialog {
+  width: min(calc(100% - 24px), 560px);
+  max-height: calc(100vh - 24px);
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0;
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop { background: rgba(20, 30, 25, .55); backdrop-filter: blur(3px); }
+
+#plantForm { padding: 22px; }
+.dialog-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 20px; }
+.close-button { border: 0; background: transparent; }
+
+label {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+  color: #445049;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input, textarea {
+  width: 100%;
+  border: 1px solid #cbd2cd;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  padding: 12px;
+  outline: none;
+}
+
+input:focus, textarea:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(40, 99, 74, .12); }
+textarea { resize: vertical; }
+.two-columns { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(110px, .7fr); gap: 12px; }
+
+.input-suffix { position: relative; display: block; }
+.input-suffix input { padding-right: 42px; }
+.input-suffix span { position: absolute; right: 12px; top: 12px; color: var(--muted); font-weight: 400; }
+
+.photo-picker {
+  position: relative;
+  display: flex;
+  height: 190px;
+  margin: 0;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px dashed #9faea5;
+  border-radius: 6px;
+  background: #eef3ef;
+  color: var(--green-dark);
+}
+
+.photo-picker img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.camera-mark { font-size: 34px; margin-bottom: 6px; }
+.photo-picker small { margin-top: 3px; color: var(--muted); font-weight: 400; }
+
+.identify-button,
+.primary-button {
+  width: 100%;
+  min-height: 48px;
+  margin-top: 12px;
+  border-radius: 5px;
+  font-weight: 760;
+}
+
+.identify-button { border: 1px solid var(--green); background: white; color: var(--green-dark); }
+.identify-button:disabled { opacity: .45; cursor: not-allowed; }
+.primary-button { border: 0; background: var(--green); color: white; margin-top: 22px; }
+.recognition-status { min-height: 18px; margin-top: 8px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+
+.details-dialog article { padding: 0 0 22px; }
+.details-image { width: 100%; max-height: 330px; object-fit: cover; display: block; }
+.details-body { padding: 20px 22px 0; }
+.details-body h2 { font-size: 26px; }
+.details-body .plant-species { display: block; margin-bottom: 18px; }
+.details-body h3 { margin: 20px 0 7px; font-size: 14px; }
+.details-body p { color: #4f5d55; line-height: 1.55; }
+.history { margin: 8px 0 0; padding-left: 20px; color: #4f5d55; }
+.dialog-actions { display: flex; gap: 8px; margin-top: 22px; }
+.secondary-button, .danger-button { flex: 1; min-height: 43px; border-radius: 5px; background: white; }
+.secondary-button { border: 1px solid var(--line); color: var(--ink); }
+.danger-button { border: 1px solid #d8aaa0; color: #8f3625; }
+
+.empty-state {
+  padding: 46px 24px;
+  border: 1px dashed #aab4ae;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state strong { display: block; color: var(--ink); margin-bottom: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+@media (min-width: 640px) {
+  body { padding-inline: 28px; }
+  .plant-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .plant-main { grid-template-columns: 120px minmax(0, 1fr); }
+  .plant-photo { width: 120px; height: 160px; }
+}
+
+@media (max-width: 380px) {
+  .plant-main { grid-template-columns: 96px minmax(0, 1fr); }
+  .plant-photo { width: 96px; }
+  .two-columns { grid-template-columns: 1fr; }
+}
