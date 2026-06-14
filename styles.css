@@ -40,6 +40,8 @@ main {
   margin-bottom: 24px;
 }
 
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+
 h1, h2, p { margin: 0; }
 h1 { font-size: 30px; line-height: 1.1; font-weight: 760; }
 h2 { font-size: 20px; line-height: 1.2; }
@@ -62,6 +64,8 @@ h2 { font-size: 20px; line-height: 1.2; }
   font-size: 24px;
   border-radius: 50%;
 }
+
+.icon-button.notification-active { border-color: var(--green); background: var(--mint); color: var(--green-dark); }
 
 .summary {
   display: flex;

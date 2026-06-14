@@ -1,5 +1,7 @@
 const STORAGE_KEY = "lisc-plants-v1";
 const DEFAULT_IMAGE = "assets/default-monstera.png";
+const NOTIFICATION_KEY = "lisc-notifications-enabled";
+const NOTIFIED_DATE_KEY = "lisc-last-notification-date";
 
 const elements = {
   plantList: document.querySelector("#plantList"),
@@ -19,7 +21,8 @@ const elements = {
   dueCount: document.querySelector("#dueCount"),
   plantCount: document.querySelector("#plantCount"),
   filterButton: document.querySelector("#filterButton"),
-  installButton: document.querySelector("#installButton")
+  installButton: document.querySelector("#installButton"),
+  notificationButton: document.querySelector("#notificationButton")
 };
 
 let plants = loadPlants();
@@ -298,9 +301,70 @@ elements.installButton.addEventListener("click", async () => {
   elements.installButton.hidden = true;
 });
 
+function notificationsEnabled() {
+  return "Notification" in window
+    && localStorage.getItem(NOTIFICATION_KEY) === "true"
+    && Notification.permission === "granted";
+}
+
+function updateNotificationButton() {
+  const supported = "Notification" in window && "serviceWorker" in navigator;
+  elements.notificationButton.disabled = !supported;
+  const enabled = supported && notificationsEnabled();
+  elements.notificationButton.classList.toggle("notification-active", enabled);
+  elements.notificationButton.setAttribute("aria-pressed", String(enabled));
+  elements.notificationButton.title = supported
+    ? (enabled ? "Wyłącz powiadomienia" : "Włącz powiadomienia")
+    : "Powiadomienia nie są obsługiwane";
+}
+
+async function showAppNotification(title, body, tag) {
+  const registration = await navigator.serviceWorker.ready;
+  await registration.showNotification(title, {
+    body,
+    tag,
+    icon: "assets/app-icon-192.png",
+    badge: "assets/app-icon-192.png",
+    data: { url: "./" }
+  });
+}
+
+async function notifyDuePlants() {
+  if (!notificationsEnabled()) return;
+  const today = startOfDay().toISOString();
+  if (localStorage.getItem(NOTIFIED_DATE_KEY) === today) return;
+  const due = plants.filter(plant => statusFor(plant).due);
+  if (!due.length) return;
+  const body = due.length === 1
+    ? `${due[0].name} czeka na podlewanie.`
+    : `${due.length} roślin czeka dziś na podlewanie.`;
+  await showAppNotification("Czas zadbać o rośliny", body, "watering-reminder");
+  localStorage.setItem(NOTIFIED_DATE_KEY, today);
+}
+
+elements.notificationButton.addEventListener("click", async () => {
+  if (!("Notification" in window) || !("serviceWorker" in navigator)) return;
+  if (notificationsEnabled()) {
+    localStorage.setItem(NOTIFICATION_KEY, "false");
+    updateNotificationButton();
+    return;
+  }
+  const permission = await Notification.requestPermission();
+  if (permission !== "granted") {
+    updateNotificationButton();
+    return;
+  }
+  localStorage.setItem(NOTIFICATION_KEY, "true");
+  updateNotificationButton();
+  await showAppNotification("Powiadomienia włączone", "Przypomnę Ci o roślinach wymagających podlania.", "notifications-enabled");
+});
+
 document.querySelector("#todayLabel").textContent = new Intl.DateTimeFormat("pl-PL", {
   weekday: "long", day: "numeric", month: "long"
 }).format(new Date());
 
-if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js");
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("service-worker.js").then(() => notifyDuePlants()).catch(() => {});
+}
+updateNotificationButton();
 render();

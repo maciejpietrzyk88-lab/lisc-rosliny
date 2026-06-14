@@ -1,4 +1,4 @@
-const CACHE = "lisc-v7";
+const CACHE = "lisc-v8";
 const FILES = [
   "./",
   "index.html",
@@ -31,5 +31,17 @@ self.addEventListener("fetch", event => {
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
       return response;
     }))
+  );
+});
+
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const targetUrl = new URL(event.notification.data?.url || "./", self.registration.scope).href;
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(openClients => {
+      const existing = openClients.find(client => client.url.startsWith(self.registration.scope));
+      if (existing) return existing.focus();
+      return clients.openWindow(targetUrl);
+    })
   );
 });

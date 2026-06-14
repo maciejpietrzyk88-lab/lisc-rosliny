@@ -15,10 +15,18 @@
       <span class="eyebrow" id="todayLabel"></span>
       <h1>Moje rośliny</h1>
     </div>
-    <button class="icon-button" id="installButton" type="button" title="Zainstaluj aplikację" hidden>
-      <span aria-hidden="true">↓</span>
-      <span class="sr-only">Zainstaluj aplikację</span>
-    </button>
+    <div class="topbar-actions">
+      <button class="icon-button" id="notificationButton" type="button" title="Włącz powiadomienia" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 17h16"/><path d="M6 17v-6a6 6 0 0 1 12 0v6"/>
+        </svg>
+        <span class="sr-only">Włącz powiadomienia</span>
+      </button>
+      <button class="icon-button" id="installButton" type="button" title="Zainstaluj aplikację" hidden>
+        <span aria-hidden="true">↓</span>
+        <span class="sr-only">Zainstaluj aplikację</span>
+      </button>
+    </div>
   </header>
 
   <main>
